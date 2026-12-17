@@ -1,4 +1,4 @@
-﻿using Bloxstrap.Enums.FlagPresets;
+using Bloxstrap.Enums.FlagPresets;
 
 namespace Bloxstrap
 {
@@ -24,6 +24,38 @@ namespace Bloxstrap
 
             { "Rendering.TextureQuality.OverrideEnabled", "DFFlagTextureQualityOverrideEnabled" },
             { "Rendering.TextureQuality.Level", "DFIntTextureQualityOverride" },
+
+            { "Rendering.FutureIsNow", "FFlagFutureIsNow" },
+            { "Rendering.DisablePostProcessing", "FFlagDisablePostProcessing" },
+            { "Rendering.DisableShadows", "FFlagDisableShadows" },
+            { "Rendering.DisableLighting", "FFlagDisableLighting" },
+            { "Rendering.ForceHighQuality", "FFlagForceHighQualityRendering" },
+            { "Rendering.DisableVSync", "FFlagDisableVSync" },
+            { "Rendering.MaxFPS", "DFIntTaskSchedulerTargetFps" },
+
+            { "Network.HttpThrottle", "DFIntHttpThrottleMaxRequestsPerSecond" },
+            { "Network.WebSocketBuffer", "DFIntWebSocketBufferSize" },
+            { "Network.ConnectionTimeout", "DFIntConnectionTimeoutSec" },
+
+            { "Physics.Gravity", "DFIntPhysicsGravity" },
+            { "Physics.SolverIterations", "DFIntPhysicsSolverIterations" },
+            { "Physics.SleepThreshold", "DFIntPhysicsSleepThreshold" },
+
+            { "Logging.EnableDebugLogs", "FFlagDebugLogEnable" },
+            { "Logging.LogLevel", "FLogLogLevel" },
+            { "Logging.NetworkLogs", "FFlagLogNetworkTraffic" },
+            { "Logging.ScriptLogs", "FFlagLogScriptErrors" },
+            { "Logging.RenderLogs", "FFlagLogRenderStats" },
+
+            { "Memory.TextureMemoryLimit", "DFIntTextureMemoryLimitMB" },
+            { "Memory.MeshMemoryLimit", "DFIntMeshMemoryLimitMB" },
+            { "Memory.MaxMemory", "DFIntMaxMemoryUsageMB" },
+
+            { "Gameplay.ChatEnabled", "FFlagChatEnabled" },
+            { "Gameplay.ChatBubbleEnabled", "FFlagChatBubblesEnabled" },
+            { "Gameplay.LoadingScreenEnabled", "FFlagLoadingScreenEnabled" },
+            { "Gameplay.CoreGuiEnabled", "FFlagCoreGuiEnabled" },
+            { "Gameplay.TopBarEnabled", "FFlagTopBarEnabled" },
         };
 
         public static IReadOnlyDictionary<MSAAMode, string?> MSAAModes => new Dictionary<MSAAMode, string?>

@@ -27,7 +27,7 @@ namespace Bloxstrap
 
         // simple shorthand for extremely frequently used and long string - this goes under HKCU
         // old subkey name is kept for compatibility purposes
-        public const string UninstallKey = $@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Bloxstrap";
+        public const string UninstallKey = $@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Corestrap";
 
         public static LaunchSettings LaunchSettings { get; private set; } = null!;
 

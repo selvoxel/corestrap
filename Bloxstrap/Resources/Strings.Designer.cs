@@ -3609,5 +3609,528 @@ namespace Bloxstrap.Resources {
                 return ResourceManager.GetString("Uninstaller.Uninstall", resourceCulture);
             }
         }
+            /// <summary>
+        ///   Looks up a localized string similar to Network.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_Categories_Network {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.Network", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Physics.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_Categories_Physics {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.Physics", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Logging and Debug.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_Categories_Logging {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.Logging", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Memory Limits.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_Categories_Memory {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.Memory", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gameplay and UI.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_Categories_Gameplay {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.Categories.Gameplay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Future Is Now.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_FutureIsNow_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.FutureIsNow.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enables advanced rendering features that are typically hidden..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_FutureIsNow_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.FutureIsNow.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable Post Processing.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_DisablePostProcessing_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.DisablePostProcessing.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disables bloom, lens flares, and other post-processing effects..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_DisablePostProcessing_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.DisablePostProcessing.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable Shadows.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_DisableShadows_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.DisableShadows.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disables all shadow rendering for better performance..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_DisableShadows_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.DisableShadows.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable Advanced Lighting.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_DisableLighting_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.DisableLighting.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disables advanced lighting calculations for better performance..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_DisableLighting_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.DisableLighting.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Force High Quality Rendering.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ForceHighQuality_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ForceHighQuality.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enforces highest quality rendering settings regardless of device performance..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ForceHighQuality_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ForceHighQuality.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disable V-Sync.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_DisableVSync_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.DisableVSync.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Disables vertical sync for potentially higher frame rates (may cause screen tearing)..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_DisableVSync_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.DisableVSync.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Max FPS.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_MaxFPS_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.MaxFPS.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sets the maximum frame rate. Set to 0 for unlimited..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_MaxFPS_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.MaxFPS.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to HTTP Requests Per Second.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_HttpThrottle_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.HttpThrottle.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum HTTP requests per second. Set to 0 for unlimited..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_HttpThrottle_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.HttpThrottle.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to WebSocket Buffer Size.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_WebSocketBuffer_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.WebSocketBuffer.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to WebSocket receive buffer size in bytes. Set to 0 to use default..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_WebSocketBuffer_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.WebSocketBuffer.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connection Timeout.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ConnectionTimeout_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ConnectionTimeout.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Network connection timeout in seconds. Set to 0 for default..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ConnectionTimeout_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ConnectionTimeout.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gravity.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_Gravity_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.Gravity.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Custom gravity value. Set to 0 for Roblox default (196.2)..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_Gravity_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.Gravity.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Solver Iterations.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_SolverIterations_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.SolverIterations.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Number of solver iterations per frame. Higher values = more accurate physics..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_SolverIterations_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.SolverIterations.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sleep Threshold.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_SleepThreshold_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.SleepThreshold.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Objects below this velocity will be put to sleep for performance..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_SleepThreshold_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.SleepThreshold.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable Debug Logs.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_EnableDebugLogs_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.EnableDebugLogs.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enables verbose debug logging for troubleshooting..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_EnableDebugLogs_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.EnableDebugLogs.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Log Level.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_LogLevel_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.LogLevel.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Error, Warning, Info, or Debug..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_LogLevel_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.LogLevel.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Network Logs.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_NetworkLogs_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.NetworkLogs.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable network traffic logging (0=Off, 5=Normal, 10=Verbose)..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_NetworkLogs_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.NetworkLogs.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Script Logs.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ScriptLogs_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ScriptLogs.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable script error logging (0=Off, 5=Normal, 10=Verbose)..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ScriptLogs_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ScriptLogs.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Render Logs.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_RenderLogs_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.RenderLogs.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable render statistics logging (0=Off, 5=Normal, 10=Verbose)..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_RenderLogs_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.RenderLogs.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Texture Memory Limit.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_TextureMemoryLimit_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.TextureMemoryLimit.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Texture memory limit in MB. Set to 0 for automatic..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_TextureMemoryLimit_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.TextureMemoryLimit.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mesh Memory Limit.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_MeshMemoryLimit_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.MeshMemoryLimit.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mesh memory limit in MB. Set to 0 for automatic..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_MeshMemoryLimit_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.MeshMemoryLimit.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Max Memory.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_MaxMemory_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.MaxMemory.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Total memory limit in MB. Set to 0 for automatic..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_MaxMemory_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.MaxMemory.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Chat Enabled.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ChatEnabled_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ChatEnabled.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable in-game chat..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ChatEnabled_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ChatEnabled.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Chat Bubbles Enabled.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ChatBubbleEnabled_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ChatBubbleEnabled.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable chat bubble display above players..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_ChatBubbleEnabled_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.ChatBubbleEnabled.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Loading Screen Enabled.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_LoadingScreenEnabled_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.LoadingScreenEnabled.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable the loading screen..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_LoadingScreenEnabled_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.LoadingScreenEnabled.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Core GUI Enabled.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_CoreGuiEnabled_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.CoreGuiEnabled.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable the core graphical user interface elements..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_CoreGuiEnabled_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.CoreGuiEnabled.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Top Bar Enabled.
+        /// </summary>
+        public static string Menu_FastFlags_Presets_TopBarEnabled_Title {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.TopBarEnabled.Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enable or disable the top bar in the game..
+        /// </summary>
+        public static string Menu_FastFlags_Presets_TopBarEnabled_Description {
+            get {
+                return ResourceManager.GetString("Menu.FastFlags.Presets.TopBarEnabled.Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Import from file.
+        /// </summary>
+        public static string Menu_FastFlagEditor_ImportFromFile {
+            get {
+                return ResourceManager.GetString("Menu.FastFlagEditor.ImportFromFile", resourceCulture);
+            }
+        }
+
+
     }
-}
+    }

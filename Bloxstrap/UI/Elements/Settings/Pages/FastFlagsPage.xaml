@@ -33,6 +33,9 @@
 
         <controls:MarkdownTextBlock MarkdownText="{Binding Source={x:Static resources:Strings.Menu_FastFlags_Presets_D3DExclusiveFullscreenInfo}, Converter={StaticResource StringFormatConverter}, ConverterParameter='https://corestrap.app/wiki/features/engine-settings/#exclusive-fullscreen'}"  Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
 
+        <!-- Rendering and Graphics -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_Rendering}" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,8" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
         <controls:OptionControl 
             Header="{x:Static resources:Strings.Menu_FastFlags_Presets_MSAA_Title}">
             <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding MSAALevels.Keys, Mode=OneTime}" Text="{Binding SelectedMSAALevel, Mode=TwoWay}">
@@ -59,6 +62,177 @@
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_FutureIsNow_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_FutureIsNow_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding FutureIsNow, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_DisablePostProcessing_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_DisablePostProcessing_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding DisablePostProcessing, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_DisableShadows_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_DisableShadows_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding DisableShadows, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_DisableLighting_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_DisableLighting_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding DisableLighting, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_ForceHighQuality_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_ForceHighQuality_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding ForceHighQuality, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_DisableVSync_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_DisableVSync_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding DisableVSync, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_MaxFPS_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_MaxFPS_Description}">
+            <ui:NumberBox Value="{Binding MaxFPS, Mode=TwoWay}" Min="0" Max="1000" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <!-- Network -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_Network}" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,8" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_HttpThrottle_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_HttpThrottle_Description}">
+            <ui:NumberBox Value="{Binding HttpThrottle, Mode=TwoWay}" Min="0" Max="10000" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_WebSocketBuffer_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_WebSocketBuffer_Description}">
+            <ui:NumberBox Value="{Binding WebSocketBuffer, Mode=TwoWay}" Min="0" Max="1048576" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_ConnectionTimeout_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_ConnectionTimeout_Description}">
+            <ui:NumberBox Value="{Binding ConnectionTimeout, Mode=TwoWay}" Min="1" Max="300" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <!-- Physics -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_Physics}" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,8" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_Gravity_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_Gravity_Description}">
+            <ui:NumberBox Value="{Binding PhysicsGravity, Mode=TwoWay}" Min="1" Max="240" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_SolverIterations_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_SolverIterations_Description}">
+            <ui:NumberBox Value="{Binding SolverIterations, Mode=TwoWay}" Min="1" Max="50" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_SleepThreshold_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_SleepThreshold_Description}">
+            <ui:NumberBox Value="{Binding SleepThreshold, Mode=TwoWay}" Min="0" Max="100" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <!-- Logging and Debug -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_Logging}" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,8" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_EnableDebugLogs_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_EnableDebugLogs_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding EnableDebugLogs, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_LogLevel_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_LogLevel_Description}">
+            <ComboBox Margin="5,0,0,0" Padding="10,5,10,5" Width="200" ItemsSource="{Binding LogLevels, Mode=OneTime}" Text="{Binding LogLevel, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_NetworkLogs_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_NetworkLogs_Description}">
+            <ui:NumberBox Value="{Binding NetworkLogs, Mode=TwoWay}" Min="0" Max="10" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_ScriptLogs_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_ScriptLogs_Description}">
+            <ui:NumberBox Value="{Binding ScriptLogs, Mode=TwoWay}" Min="0" Max="10" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_RenderLogs_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_RenderLogs_Description}">
+            <ui:NumberBox Value="{Binding RenderLogs, Mode=TwoWay}" Min="0" Max="10" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <!-- Memory -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_Memory}" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,8" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_TextureMemoryLimit_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_TextureMemoryLimit_Description}">
+            <ui:NumberBox Value="{Binding TextureMemoryLimit, Mode=TwoWay}" Min="0" Max="16384" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_MeshMemoryLimit_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_MeshMemoryLimit_Description}">
+            <ui:NumberBox Value="{Binding MeshMemoryLimit, Mode=TwoWay}" Min="0" Max="16384" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_MaxMemory_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_MaxMemory_Description}">
+            <ui:NumberBox Value="{Binding MaxMemory, Mode=TwoWay}" Min="0" Max="32768" Width="200" HorizontalAlignment="Left" />
+        </controls:OptionControl>
+
+        <!-- Gameplay and UI -->
+        <TextBlock Text="{x:Static resources:Strings.Menu_FastFlags_Presets_Categories_Gameplay}" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,8" Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_ChatEnabled_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_ChatEnabled_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding ChatEnabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_ChatBubbleEnabled_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_ChatBubbleEnabled_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding ChatBubbleEnabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_LoadingScreenEnabled_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_LoadingScreenEnabled_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding LoadingScreenEnabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_CoreGuiEnabled_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_CoreGuiEnabled_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding CoreGuiEnabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <controls:OptionControl 
+            Header="{x:Static resources:Strings.Menu_FastFlags_Presets_TopBarEnabled_Title}"
+            Description="{x:Static resources:Strings.Menu_FastFlags_Presets_TopBarEnabled_Description}">
+            <ui:ToggleSwitch IsChecked="{Binding TopBarEnabled, Mode=TwoWay}" />
         </controls:OptionControl>
 
         <controls:OptionControl 

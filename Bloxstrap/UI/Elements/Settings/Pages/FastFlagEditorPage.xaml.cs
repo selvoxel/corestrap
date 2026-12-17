@@ -2,6 +2,7 @@
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Collections.ObjectModel;
+using System.IO;
 
 using Wpf.Ui.Mvvm.Contracts;
 
@@ -393,6 +394,31 @@ namespace Bloxstrap.UI.Elements.Settings.Pages
             string json = JsonSerializer.Serialize(App.FastFlags.Prop, new JsonSerializerOptions { WriteIndented = true });
             Clipboard.SetDataObject(json);
             Frontend.ShowMessageBox(Strings.Menu_FastFlagEditor_JsonCopiedToClipboard, MessageBoxImage.Information);
+        }
+
+        private void ImportFromFileButton_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog
+            {
+                Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*",
+                Title = Strings.Menu_FastFlagEditor_ImportFromFile
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                try
+                {
+                    string json = File.ReadAllText(dialog.FileName);
+                    ImportJSON(json);
+                }
+                catch (Exception ex)
+                {
+                    Frontend.ShowMessageBox(
+                        String.Format(Strings.Menu_FastFlagEditor_InvalidJSON, ex.Message),
+                        MessageBoxImage.Error
+                    );
+                }
+            }
         }
 
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
