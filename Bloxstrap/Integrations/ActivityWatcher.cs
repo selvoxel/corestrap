@@ -27,6 +27,10 @@ namespace Bloxstrap.Integrations
         private int _logEntriesRead = 0;
         private bool _teleportMarker = false;
         private bool _reservedTeleportMarker = false;
+
+        // a message that arrived while ratelimited, kept so it can be replayed once the window clears
+        private volatile Message? _pendingRPCMessage;
+        private volatile bool _rpcDrainScheduled = false;
         
         public event EventHandler<string>? OnLogEntry;
         public event EventHandler? OnGameJoin;
@@ -282,6 +286,7 @@ namespace Bloxstrap.Integrations
 
                     InGame = false;
                     Data = new();
+                    _pendingRPCMessage = null;
 
                     OnGameLeave?.Invoke(this, EventArgs.Empty);
                 }
@@ -319,12 +324,6 @@ namespace Bloxstrap.Integrations
 
                     App.Logger.WriteLine(LOG_IDENT, $"Received message: '{messagePlain}'");
 
-                    if ((DateTime.Now - LastRPCRequest).TotalSeconds <= 1)
-                    {
-                        App.Logger.WriteLine(LOG_IDENT, "Dropping message as ratelimit has been hit");
-                        return;
-                    }
-
                     try
                     {
                         message = JsonSerializer.Deserialize<Message>(messagePlain);
@@ -347,45 +346,109 @@ namespace Bloxstrap.Integrations
                         return;
                     }
 
-                    if (message.Command == "SetLaunchData")
-                    {
-                        string? data;
-
-                        try
-                        {
-                            data = message.Data.Deserialize<string>();
-                        }
-                        catch (Exception)
-                        {
-                            App.Logger.WriteLine(LOG_IDENT, "Failed to parse message! (JSON deserialization threw an exception)");
-                            return;
-                        }
-
-                        if (data is null)
-                        {
-                            App.Logger.WriteLine(LOG_IDENT, "Failed to parse message! (JSON deserialization returned null)");
-                            return;
-                        }
-
-                        if (data.Length > 200)
-                        {
-                            App.Logger.WriteLine(LOG_IDENT, "Data cannot be longer than 200 characters");
-                            return;
-                        }
-
-                        Data.RPCLaunchData = data;
-                    }
-
-                    OnRPCMessage?.Invoke(this, message);
-
-                    LastRPCRequest = DateTime.Now;
+                    HandleRPCMessage(message);
                 }
             }
+        }
+
+        private void HandleRPCMessage(Message message)
+        {
+            const string LOG_IDENT = "ActivityWatcher::HandleRPCMessage";
+
+            // Discord only allows a handful of presence updates per second, so rather than throwing the
+            // message away we hold onto the most recent one and replay it once the window has passed
+            if ((DateTime.Now - LastRPCRequest).TotalSeconds <= 1)
+            {
+                App.Logger.WriteLine(LOG_IDENT, "Ratelimited, holding message to replay later");
+                _pendingRPCMessage = message;
+                SchedulePendingRPCMessageReplay();
+                return;
+            }
+
+            if (message.Command == "SetLaunchData")
+            {
+                string? data;
+
+                try
+                {
+                    data = message.Data.Deserialize<string>();
+                }
+                catch (Exception)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Failed to parse message! (JSON deserialization threw an exception)");
+                    return;
+                }
+
+                if (data is null)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Failed to parse message! (JSON deserialization returned null)");
+                    return;
+                }
+
+                if (data.Length > 200)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Data cannot be longer than 200 characters");
+                    return;
+                }
+
+                Data.RPCLaunchData = data;
+            }
+
+            OnRPCMessage?.Invoke(this, message);
+
+            LastRPCRequest = DateTime.Now;
+        }
+
+        private void SchedulePendingRPCMessageReplay()
+        {
+            if (_rpcDrainScheduled)
+                return;
+
+            _rpcDrainScheduled = true;
+
+            _ = Task.Run(async () =>
+            {
+                const string LOG_IDENT = "ActivityWatcher::SchedulePendingRPCMessageReplay";
+
+                try
+                {
+                    while (_pendingRPCMessage is not null && !IsDisposed)
+                    {
+                        TimeSpan remaining = TimeSpan.FromSeconds(1.05) - (DateTime.Now - LastRPCRequest);
+
+                        if (remaining > TimeSpan.Zero)
+                            await Task.Delay(remaining);
+
+                        Message? pending = _pendingRPCMessage;
+
+                        if (pending is null)
+                            break;
+
+                        _pendingRPCMessage = null;
+
+                        if (IsDisposed || !InGame)
+                            break;
+
+                        App.Logger.WriteLine(LOG_IDENT, "Replaying held message");
+
+                        HandleRPCMessage(pending);
+                    }
+                }
+                finally
+                {
+                    _rpcDrainScheduled = false;
+
+                    // catch anything that arrived while this replay was winding down
+                    if (_pendingRPCMessage is not null && !IsDisposed)
+                        SchedulePendingRPCMessageReplay();
+                }
+            });
         }
 
         public void Dispose()
         {
             IsDisposed = true;
+            _pendingRPCMessage = null;
             GC.SuppressFinalize(this);
         }
     }
